@@ -32,10 +32,10 @@
 
     <main>
         <section class="hero" id="hero">
-            <!-- Placeholder for the future scroll-scrubbed background video.
-                 Add a src when the file is ready; script.js will pick it up
-                 and start syncing currentTime to scroll progress automatically. -->
-            <video src="./video/banner.mp4" class="hero-video" id="heroVideo" muted playsinline preload="metadata"></video>
+            <!-- Scroll-scrubbed background video. script.js syncs currentTime
+                 to scroll progress automatically once metadata is loaded. -->
+            <video src="./video/banner.mp4" class="hero-video" id="heroVideo" muted playsinline
+                preload="metadata"></video>
             <div class="hero-video-overlay" aria-hidden="true"></div>
 
             <h1>Travel Beyond Earth</h1>
@@ -67,22 +67,22 @@
         <section class="features">
             <ul class="features-list">
                 <li>
-                    <svg class="feature-icon"></svg>
+                    <img class="feature-icon" src="./images/icon1.png" alt="">
                     <h3>Expert Astronauts</h3>
                     <p>Jorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg class="feature-icon"></svg>
+                    <img class="feature-icon" src="./images/icon1.png" alt="">
                     <h3>Personalized Adventures</h3>
                     <p>Corem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg class="feature-icon"></svg>
+                    <img class="feature-icon" src="./images/icon1.png" alt="">
                     <h3>Zero Gravity Fun</h3>
                     <p>Dorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg class="feature-icon"></svg>
+                    <img class="feature-icon" src="./images/icon1.png" alt="">
                     <h3>Unmatched Safety</h3>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
@@ -94,13 +94,27 @@
             <div class="team-wrap">
                 <div class="team-tabs">
                     <ul>
-                        <li class="active"><p>All</p></li>
-                        <li><p>Zylaran Vexor</p></li>
-                        <li><p>Threxis N'alor</p></li>
-                        <li><p>Xylozar K'thar</p></li>
-                        <li><p>Virok Tal’mor</p></li>
-                        <li><p>Zarathis Or'dan</p></li>
-                        <li><p>Ilithra Velon</p></li>
+                        <li class="active">
+                            <p>All</p>
+                        </li>
+                        <li>
+                            <p>Zylaran Vexor</p>
+                        </li>
+                        <li>
+                            <p>Threxis N'alor</p>
+                        </li>
+                        <li>
+                            <p>Xylozar K'thar</p>
+                        </li>
+                        <li>
+                            <p>Virok Tal’mor</p>
+                        </li>
+                        <li>
+                            <p>Zarathis Or'dan</p>
+                        </li>
+                        <li>
+                            <p>Ilithra Velon</p>
+                        </li>
                     </ul>
                 </div>
                 <div class="team-cards">
@@ -193,7 +207,8 @@
                         <p>Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est
                             a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus,
                             ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                        </p>
                         <button class="btn btn-link">Read more</button>
                     </div>
                 </li>
@@ -206,7 +221,8 @@
                         <p>Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est
                             a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus,
                             ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+                        </p>
                         <button class="btn btn-link">Read more</button>
                     </div>
                 </li>
@@ -218,21 +234,24 @@
             <ul class="guide-list">
                 <li>
                     <div class="guide-video-wrap">
-                        <video src="" class="guide-video"></video>
+                        <video src="./video/visualone.mp4" class="guide-video" muted playsinline loop
+                            preload="auto"></video>
                     </div>
                     <h3>The Future of Space Tourism: What to Expect</h3>
                     <p>Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
                     <div class="guide-video-wrap">
-                        <video src="" class="guide-video"></video>
+                        <video src="./video/visualtwo.mp4" class="guide-video" muted playsinline loop
+                            preload="auto"></video>
                     </div>
                     <h3>Top 10 Destinations in the Cosmos You Must Visit</h3>
                     <p>Porem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
                     <div class="guide-video-wrap">
-                        <video src="" class="guide-video"></video>
+                        <video src="./video/visualthree.mp4" class="guide-video" muted playsinline loop
+                            preload="auto"></video>
                     </div>
                     <h3>The Science Behind Space Travel: How We Make It Safe</h3>
                     <p>Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -251,7 +270,8 @@
                         <div class="form-item"><input type="text" placeholder="Contact info"></div>
                         <div class="form-item"><input type="text" placeholder="Destination"></div>
                         <div class="form-item"><input type="text" placeholder="Number of passengers"></div>
-                        <div class="form-item form-item-textarea"><textarea placeholder="Special Requests"></textarea></div>
+                        <div class="form-item form-item-textarea"><textarea placeholder="Special Requests"></textarea>
+                        </div>
                         <button class="btn btn-primary btn-block">Launch</button>
                     </form>
                 </div>
@@ -283,9 +303,10 @@
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+    <!-- Vendored locally in ./vendor — no external CDN dependency at runtime. -->
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/ScrollTrigger.min.js"></script>
+    <script src="./vendor/lenis.min.js"></script>
     <script src="./script.js"></script>
 </body>
 

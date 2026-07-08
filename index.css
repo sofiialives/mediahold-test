@@ -31,11 +31,6 @@ html {
 }
 
 body {
-    /* Stars fix: the image now lives here, pinned to the viewport with
-       background-attachment: fixed, instead of being tiled independently
-       by every <section>. That's what was causing the visible seams
-       between sections - each section was starting its own copy of the
-       pattern instead of sharing one continuous sky. */
     background: var(--bg) url(./images/stars.png) center / 640px repeat fixed;
     color: var(--text);
     font-family: var(--font-display);
@@ -44,9 +39,6 @@ body {
 }
 
 section {
-    /* Was: background-image: url(./images/stars.png); background-position: center;
-       background-repeat: repeat; background-size: contain;
-       Moved to body (see above) so the pattern is continuous across sections. */
     background: none;
 }
 
@@ -71,6 +63,12 @@ main {
     max-width: var(--container);
     margin: 0 auto;
     padding: 0 24px;
+}
+
+main > section[id] {
+    /* Header is fixed now, so anchor jumps need this or headings land
+       right underneath it. */
+    scroll-margin-top: 96px;
 }
 
 .eyebrow {
@@ -155,12 +153,24 @@ h2 {
 /* ---------- header ---------- */
 
 .site-header {
-    max-width: var(--container);
-    margin: 0 auto;
-    padding: 24px;
+    /* Fixed so the hero video runs full-bleed underneath it instead of
+       being pushed down by (and boxed in below) a static header. The
+       bar itself spans the full viewport; padding is calculated so its
+       content still lines up with the same 1240px container everything
+       else uses. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 20px max(24px, calc((100% - var(--container)) / 2));
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background: rgba(21, 19, 19, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .logo {
@@ -199,15 +209,19 @@ h2 {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
     gap: 32px;
-    /* Added to support the pinned, scroll-driven video sequence: the
-       section needs real height to pin against, relative positioning to
-       host the absolutely-positioned video/overlay/text layers, and
-       overflow hidden so those layers never bleed past its edges. */
     position: relative;
     min-height: 100vh;
     overflow: hidden;
+    /* Full-bleed: escapes main's max-width/padding so the video runs
+       edge-to-edge instead of leaving black bars on either side. */
+    width: 100vw;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
 }
 
 
@@ -217,12 +231,11 @@ h2 {
     line-height: 0.98;
     max-width: 900px;
     color: var(--text);
-    /* Added so the title sits above the new video/overlay layers. */
     position: relative;
     z-index: 2;
 }
 
-/* ---------- hero: scroll-driven video placeholder ---------- */
+/* ---------- hero: scroll-driven video ---------- */
 
 .hero-video {
     position: absolute;
@@ -235,9 +248,6 @@ h2 {
     transition: opacity 0.6s ease;
 }
 
-/* Shows the frame as soon as a source is added and loaded - either by
-   script.js confirming metadata, or, as a hard fallback, by the browser
-   itself once a real src attribute is present. */
 .hero-video.has-src,
 .hero-video[src]:not([src=""]) {
     opacity: 1;
@@ -300,8 +310,6 @@ h2 {
     }
 }
 
-/* The button needs to stay put at the bottom of the screen for the
-   whole pinned Hero sequence, independent of the text choreography. */
 .hero .btn-lg {
     position: absolute;
     left: 50%;
@@ -311,9 +319,6 @@ h2 {
 }
 
 .hero-progress {
-    /* Makes scroll progress visible during the pin, so it's clear the
-       sequence is advancing rather than stuck — especially important
-       given how much scroll distance the pin covers. */
     position: absolute;
     left: 50%;
     bottom: 112px;
@@ -376,9 +381,12 @@ h2 {
 .feature-icon {
     width: 72px;
     height: 72px;
+    padding: 14px;
     border: 3px solid var(--white);
     border-radius: 50%;
     filter: drop-shadow(0 20px 30px rgba(64, 100, 228, 0.3));
+    box-sizing: border-box;
+    object-fit: contain;
 }
 
 .features-list h3 {
@@ -593,9 +601,6 @@ h2 {
 }
 
 .guide-video-wrap {
-    /* New wrapper around the existing <video>, used only so the
-       cinematic reveal has something to clip-path/mask on scroll in.
-       Purely structural - no visual change on its own. */
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-sm);
@@ -696,15 +701,32 @@ h2 {
 .booking-visual {
     flex: 1;
     aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    background: var(--glow-gradient);
-    filter: blur(40px);
-    opacity: 0.6;
-    z-index: 100;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.booking-visual image{
-    z-index: 1000;
+.booking-visual::before {
+    /* Soft ambient glow behind the photo. Previously this blur/opacity was
+       applied directly to .booking-visual, which also blurred the actual
+       image inside it into an unrecognizable blob — that was the bug. */
+    content: '';
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: var(--glow-gradient);
+    filter: blur(50px);
+    opacity: 0.55;
+    z-index: 0;
+}
+
+.booking-visual img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 
