@@ -5,286 +5,288 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cosmic</title>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
-    <header>
-        <img src="" alt="">
-        <div>
-            <nav>
+    <header class="site-header">
+        <img src="./images/logo.png" alt="logo" class="logo">
+        <div class="header-right">
+            <nav class="main-nav">
                 <ul>
-                    <li><a href="">Home</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Explore</a></li>
-                    <li><a href="">Blog</a></li>
-                    <li><a href="">About Us</a></li>
-                    <li><a href="">Contact</a></li>
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#explore">Explore</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-            <svg></svg>
-            <button>Book Trip</button>
+            <button class="btn btn-primary">Book Trip</button>
         </div>
     </header>
-    <main>
-        <section>
-            <h1>Travel Beyond Earth</h1>
-            <ul>
-                <li>
-                    <a href="">
-                        <svg></svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="">
-                        <svg></svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="">
-                        <svg></svg>
-                    </a>
-                </li>
-            </ul>
 
-            <button>Get started</button>
+    <main>
+        <section class="hero" id="hero">
+            <!-- Placeholder for the future scroll-scrubbed background video.
+                 Add a src when the file is ready; script.js will pick it up
+                 and start syncing currentTime to scroll progress automatically. -->
+            <video src="./video/banner.mp4" class="hero-video" id="heroVideo" muted playsinline preload="metadata"></video>
+            <div class="hero-video-overlay" aria-hidden="true"></div>
+
+            <h1>Travel Beyond Earth</h1>
+
+            <p class="hero-moment pos-left">Explore Infinite Worlds</p>
+            <p class="hero-moment pos-right">Humanity's Next Destination</p>
+            <p class="hero-moment pos-top">Beyond The Known Universe</p>
+            <p class="hero-moment pos-bottom">A New Era Of Exploration</p>
+
+            <div class="hero-progress" aria-hidden="true"><span id="heroProgressBar"></span></div>
+
+            <button class="btn btn-primary btn-lg">Get started</button>
         </section>
-        <section>
+
+        <section class="about" id="about">
             <h2>Take Off Into the Stars</h2>
             <p>Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis
                 tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus
                 elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus. Class aptent taciti sociosqu
                 ad litora torquent per conubia nostra, per inceptos himenaeos. Praesent auctor purus luctus enim
                 egestas, ac scelerisque ante pulvinar. Donec ut rhoncus ex. Suspendisse ac rhoncus nisl, eu tempor urna.
-                Curabitur vel bibendum lorem. </p>
-            <ul>
-                <li><button>Details</button></li>
-                <li><button>Launch</button></li>
+                Curabitur vel bibendum lorem.</p>
+            <ul class="cta-list">
+                <li><button class="btn btn-outline">Details</button></li>
+                <li><button class="btn btn-primary">Launch</button></li>
             </ul>
         </section>
-        <section>
-            <ul>
+
+        <section class="features">
+            <ul class="features-list">
                 <li>
-                    <svg></svg>
+                    <svg class="feature-icon"></svg>
                     <h3>Expert Astronauts</h3>
                     <p>Jorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg></svg>
+                    <svg class="feature-icon"></svg>
                     <h3>Personalized Adventures</h3>
                     <p>Corem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg></svg>
+                    <svg class="feature-icon"></svg>
                     <h3>Zero Gravity Fun</h3>
                     <p>Dorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <svg></svg>
+                    <svg class="feature-icon"></svg>
                     <h3>Unmatched Safety</h3>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
             </ul>
         </section>
-        <section>
+
+        <section class="team" id="blog">
             <h2>The Astronauts of Our Adventure: Meet the Team</h2>
-            <div>
-                <div>
-                    <h3>All</h3>
+            <div class="team-wrap">
+                <div class="team-tabs">
                     <ul>
-                        <li>
-                            <p>Zylaran Vexor</p>
-                        </li>
-                        <li>
-                            <p>Threxis N'alor</p>
-                        </li>
-                        <li>
-                            <p>Xylozar K'thar</p>
-                        </li>
-                        <li>
-                            <p>Virok Tal’mor</p>
-                        </li>
-                        <li>
-                            <p>Zarathis Or'dan</p>
-                        </li>
-                        <li>
-                            <p>Ilithra Velon</p>
-                        </li>
+                        <li class="active"><p>All</p></li>
+                        <li><p>Zylaran Vexor</p></li>
+                        <li><p>Threxis N'alor</p></li>
+                        <li><p>Xylozar K'thar</p></li>
+                        <li><p>Virok Tal’mor</p></li>
+                        <li><p>Zarathis Or'dan</p></li>
+                        <li><p>Ilithra Velon</p></li>
                     </ul>
                 </div>
-                <div>
+                <div class="team-cards">
                     <ul>
                         <li>
-                            <img src="" alt="">
+                            <img src="./images/zylaran.png" alt="zylaran">
                             <h3>Zylaran Vexor</h3>
                             <p>Galactic Travel Director</p>
                         </li>
                         <li>
-                            <img src="" alt="">
+                            <img src="./images/threxis.png" alt="">
                             <h3>Threxis N'alor</h3>
                             <p>Zero Gravity Specialist</p>
                         </li>
                         <li>
-                            <img src="" alt="">
+                            <img src="./images/xylozar.png" alt="xylozar">
                             <h3>Xylozar K'thar</h3>
                             <p>Cosmic Expedition Leader</p>
                         </li>
                         <li>
-                            <img src="" alt="">
+                            <img src="./images/virok.png" alt="virok">
                             <h3>Virok Tal’mor</h3>
                             <p>Celestial Events Coordinator</p>
-                        </li>
-                        <li>
-                            <img src="" alt="">
-                            <h3>Zarathis Or'dan</h3>
-                            <p>Astro-Adventurer Consultant</p>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
-        <section>
-            <p>Best offerst</p>
-            <h2>Expore Our Cosmic Adventures</h2>
-            <ul>
-                <li>
-                    <img src="" alt="">
+
+        <section class="packages" id="explore">
+            <p class="eyebrow">Best Offers</p>
+            <h2>Explore Our Cosmic Adventures</h2>
+            <ul class="packages-grid">
+                <li class="package package-lg" style="background-image:url('./images/explorefirst.png')">
                     <div>
-                        <p>Suborbital Flight</p>
-                        <p>$500,000 <span>1 hour</span></p>
+                        <p class="package-name">Suborbital Flight</p>
+                        <p class="package-price">$500,000 <span>1 hour</span></p>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
+                <li class="package" style="background-image:url('./images/exploresecond.png')">
                     <div>
-                        <p>Orbital Adventure</p>
-                        <p>$2,000,000 <span>3 days</span></p>
+                        <p class="package-name">Orbital Adventure</p>
+                        <p class="package-price">$2,000,000 <span>3 days</span></p>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
+                <li class="package" style="background-image:url('./images/explorethird.png')">
                     <div>
-                        <p>Moon Landing</p>
-                        <p>$5,000,000 <span>7 days</span></p>
+                        <p class="package-name">Moon Landing</p>
+                        <p class="package-price">$5,000,000 <span>7 days</span></p>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
+                <li class="package" style="background-image:url('./images/explorefourth.png')">
                     <div>
-                        <p>Asteroid Belt Adventure</p>
-                        <p>$9,000,000 <span>8 days</span></p>
+                        <p class="package-name">Asteroid Belt Adventure</p>
+                        <p class="package-price">$9,000,000 <span>8 days</span></p>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
+                <li class="package" style="background-image:url('./images/explorefifth.png')">
                     <div>
-                        <p>Comet Chase Expedition</p>
-                        <p>$12,000,000 <span>12 days</span></p>
+                        <p class="package-name">Comet Chase Expedition</p>
+                        <p class="package-price">$12,000,000 <span>12 days</span></p>
                     </div>
                 </li>
             </ul>
         </section>
-        <section>
+
+        <section class="steps">
             <ul>
-                <li>
-                    <img src="" alt="">
-                    <div>
-                        <p>01</p>
-                        <p>cosmic Essentials</p>
+                <li class="step">
+                    <img src="./images/cosmicfirst.png" alt="cosmicfirst" class="step-img">
+                    <div class="step-content">
+                        <p class="step-number">01</p>
+                        <p class="eyebrow">Cosmic Essentials</p>
                         <h2>Choose Your Space Adventure!</h2>
                         <p>Forem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est
                             a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus,
                             ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
                             Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
                             Praesent auctor purus luctus enim egestas, ac scelerisque ante pulvinar. Donec ut rhoncus
-                            ex.
-                        </p>
-                        <button>Read more</button>
+                            ex.</p>
+                        <button class="btn btn-link">Read more</button>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
-                    <div>
-                        <p>02</p>
-                        <p>cosmic Essentials</p>
+                <li class="step step-reverse">
+                    <img src="./images/cosmicsecond.png" alt="cosmicsecond" class="step-img">
+                    <div class="step-content">
+                        <p class="step-number">02</p>
+                        <p class="eyebrow">Cosmic Essentials</p>
                         <h2>Prepare for Launch!</h2>
                         <p>Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est
                             a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus,
                             ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                        </p>
-                        <button>Read more</button>
+                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                        <button class="btn btn-link">Read more</button>
                     </div>
                 </li>
-                <li>
-                    <img src="" alt="">
-                    <div>
-                        <p>03</p>
-                        <p>cosmic Essentials</p>
+                <li class="step">
+                    <img src="./images/cosmicthird.png" alt="cosmicthird" class="step-img">
+                    <div class="step-content">
+                        <p class="step-number">03</p>
+                        <p class="eyebrow">Cosmic Essentials</p>
                         <h2>Blast Off and Explore the Cosmos</h2>
                         <p>Porem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est
                             a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus,
                             ut interdum tellus elit sed risus. Maecenas eget condimentum velit, sit amet feugiat lectus.
-                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-                        </p>
-                        <button>Read more</button>
+                            Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+                        <button class="btn btn-link">Read more</button>
                     </div>
                 </li>
             </ul>
         </section>
-        <section>
-            <h2>
-                A Visual Guide to Cosmic Exploration
-            </h2>
-            <ul>
+
+        <section class="guide">
+            <h2>A Visual Guide to Cosmic Exploration</h2>
+            <ul class="guide-list">
                 <li>
-                    <video src=""></video>
+                    <div class="guide-video-wrap">
+                        <video src="" class="guide-video"></video>
+                    </div>
                     <h3>The Future of Space Tourism: What to Expect</h3>
                     <p>Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <video src=""></video>
+                    <div class="guide-video-wrap">
+                        <video src="" class="guide-video"></video>
+                    </div>
                     <h3>Top 10 Destinations in the Cosmos You Must Visit</h3>
                     <p>Porem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
                 <li>
-                    <video src=""></video>
+                    <div class="guide-video-wrap">
+                        <video src="" class="guide-video"></video>
+                    </div>
                     <h3>The Science Behind Space Travel: How We Make It Safe</h3>
                     <p>Morem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                 </li>
             </ul>
-            <button>Watch more...</button>
+            <button class="btn btn-outline btn-watch">Watch more...</button>
         </section>
 
-        <section>
+        <section class="booking" id="contact">
             <h2>Book Your Cosmic Journey Now</h2>
-            <p>Traveler Deatails</p>
-            <form action="">
-                <input type="text"><input type="text"><input type="text"><input type="text"><textarea name=""
-                    id=""></textarea><button>Contact me</button>
-            </form>
+            <div class="booking-wrap">
+                <div class="booking-form-col">
+                    <p class="booking-subheader">Traveler Details:</p>
+                    <form action="" class="booking-form">
+                        <div class="form-item"><input type="text" placeholder="Full Name"></div>
+                        <div class="form-item"><input type="text" placeholder="Contact info"></div>
+                        <div class="form-item"><input type="text" placeholder="Destination"></div>
+                        <div class="form-item"><input type="text" placeholder="Number of passengers"></div>
+                        <div class="form-item form-item-textarea"><textarea placeholder="Special Requests"></textarea></div>
+                        <button class="btn btn-primary btn-block">Launch</button>
+                    </form>
+                </div>
+                <div class="booking-visual" aria-hidden="true">
+                    <img src="./images/dark.png" alt="da">
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <div>
+    <footer class="site-footer">
+        <div class="footer-brand">
             <img src="" alt="">
-            <p>Get out there & discover your next cosmic journey!</p>
-            <p>Copyright 2025 Cosmic Tourism, Inc. Terms & Privacy</p>
+            <p>Get out there &amp; discover your next cosmic journey!</p>
+            <p class="footer-copy">Copyright 2025 Cosmic Tourism, Inc. Terms &amp; Privacy</p>
         </div>
-        <div>
-            <p>More on The Blog</p>
+        <div class="footer-links">
+            <p class="footer-heading">More on The Blog</p>
             <nav>
                 <ul>
-                    <li><a href="">Home</a></li>
-                    <li><a href="">About</a></li>
-                    <li><a href="">Explore</a></li>
-                    <li><a href="">Blog</a></li>
-                    <li><a href="">About Us</a></li>
-                    <li><a href="">Contact</a></li>
+                    <li><a href="#about">About Cosmic Tourism</a></li>
+                    <li><a href="#">Contributors &amp; Writers</a></li>
+                    <li><a href="#">Write For Us</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
                 </ul>
             </nav>
         </div>
     </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+    <script src="./script.js"></script>
 </body>
 
 </html>
